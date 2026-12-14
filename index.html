@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SkillForge — Course Dashboard</title>
+  <link rel="stylesheet" href="..\CSS\styles.css" /> <!-- remember to fix the path -->
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Left Navigation Sidebar -->
+    <aside class="sidebar">
+      <div class="brand">
+        <span class="brand-logo" aria-hidden="true">SF</span>
+        <span class="brand-name">SkillForge</span>
+      </div>
+
+      <nav class="sidebar-nav" aria-label="Primary Navigation">
+        <a href="index.html" class="nav-item active">
+          <span class="nav-icon">📊</span>
+          <span>Dashboard</span>
+        </a>
+        <a href="lesson.html" class="nav-item">
+          <span class="nav-icon">📖</span>
+          <span>Lessons</span>
+        </a>
+        <a href="quiz.html" class="nav-item">
+          <span class="nav-icon">✍️</span>
+          <span>Quiz Hub</span>
+        </a>
+      </nav>
+    </aside>
+
+    <!-- Main Dashboard Content -->
+    <main class="main-content">
+      <header class="page-header">
+        <div>
+          <h1>Course Dashboard</h1>
+          <p class="subtitle">Track your web development modules and test your knowledge.</p>
+        </div>
+        <a href="lesson.html" class="btn-primary">Continue Learning →</a>
+      </header>
+
+      <!-- Overall Progress Summary Card -->
+      <section class="progress-overview" aria-labelledby="progress-heading">
+        <div class="progress-info">
+          <h2 id="progress-heading">Overall Course Progress</h2>
+          <span class="progress-count" id="overall-progress-text">12 / 18 Lessons Completed</span>
+        </div>
+        <div class="progress-track" role="progressbar" aria-valuenow="67" aria-valuemin="0" aria-valuemax="100">
+          <div class="progress-fill" id="overall-progress-bar" style="width: 67%;"></div>
+        </div>
+      </section>
+
+      <!-- Learning Modules Grid -->
+      <section class="modules-section" aria-labelledby="modules-heading">
+        <div class="section-header">
+          <h2 id="modules-heading">Learning Modules</h2>
+        </div>
+
+        <div class="modules-grid" id="modules-container">
+          <!-- Module Card 1: Completed -->
+          <article class="module-card">
+            <div class="card-top">
+              <span class="badge badge-complete">Completed</span>
+              <span class="lesson-count">6 / 6 Lessons</span>
+            </div>
+            <h3>HTML Foundations</h3>
+            <p>Semantic structure, accessible forms, landmarks, and clean document architecture.</p>
+            <div class="card-progress">
+              <div class="progress-track small">
+                <div class="progress-fill" style="width: 100%;"></div>
+              </div>
+            </div>
+            <div class="card-actions">
+              <a href="lesson.html?module=html" class="btn-secondary">Review Lessons</a>
+              <a href="quiz.html?module=html" class="btn-outline">Take Quiz</a>
+            </div>
+          </article>
+
+          <!-- Module Card 2: In Progress -->
+          <article class="module-card">
+            <div class="card-top">
+              <span class="badge badge-progress">In Progress</span>
+              <span class="lesson-count">4 / 6 Lessons</span>
+            </div>
+            <h3>CSS Layouts & Styling</h3>
+            <p>CSS variables, responsive Flexbox alignments, CSS Grid systems, and media queries.</p>
+            <div class="card-progress">
+              <div class="progress-track small">
+                <div class="progress-fill" style="width: 66%;"></div>
+              </div>
+            </div>
+            <div class="card-actions">
+              <a href="lesson.html?module=css" class="btn-primary">Resume</a>
+              <a href="quiz.html?module=css" class="btn-outline">Take Quiz</a>
+            </div>
+          </article>
+
+          <!-- Module Card 3: Not Started -->
+          <article class="module-card">
+            <div class="card-top">
+              <span class="badge badge-pending">Up Next</span>
+              <span class="lesson-count">2 / 6 Lessons</span>
+            </div>
+            <h3>Interactive JavaScript</h3>
+            <p>DOM manipulation, event listeners, modular data structures, and localStorage state.</p>
+            <div class="card-progress">
+              <div class="progress-track small">
+                <div class="progress-fill" style="width: 33%;"></div>
+              </div>
+            </div>
+            <div class="card-actions">
+              <a href="lesson.html?module=js" class="btn-primary">Resume</a>
+              <a href="quiz.html?module=js" class="btn-outline">Take Quiz</a>
+            </div>
+          </article>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="../JS/data.js"></script>
+  <script src="../JS/storage.js"></script>
+  <script src="../JS/app.js"></script>
+</body>
+</html>

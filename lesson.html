@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SkillForge — Lesson Reader</title>
+  <link rel="stylesheet" href="../CSS/styles.css" /> <!-- remember to fix the path -->
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Left Navigation Sidebar -->
+    <aside class="sidebar">
+      <div class="brand">
+        <span class="brand-logo" aria-hidden="true">SF</span>
+        <span class="brand-name">SkillForge</span>
+      </div>
+
+      <nav class="sidebar-nav" aria-label="Primary Navigation">
+        <a href="index.html" class="nav-item">
+          <span class="nav-icon">📊</span>
+          <span>Dashboard</span>
+        </a>
+        <a href="lesson.html" class="nav-item active">
+          <span class="nav-icon">📖</span>
+          <span>Lessons</span>
+        </a>
+        <a href="quiz.html" class="nav-item">
+          <span class="nav-icon">✍️</span>
+          <span>Quiz Hub</span>
+        </a>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div class="streak-badge">
+          <span class="streak-icon">🔥</span>
+          <div>
+            <p class="streak-title">5-Day Streak</p>
+            <p class="streak-sub">Keep learning daily!</p>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Reader Layout -->
+    <main class="main-content reader-layout">
+      <!-- Lesson Article Area -->
+      <article class="lesson-article">
+        <!-- Breadcrumb / Header Meta -->
+        <div class="lesson-meta">
+          <a href="index.html" class="back-link">← Back to Dashboard</a>
+          <span class="badge badge-progress">Module 2: CSS Layouts</span>
+        </div>
+
+        <header class="lesson-header">
+          <h1>CSS Grid Systems & Responsive Layouts</h1>
+          <p class="lesson-subtitle">Master two-dimensional web layouts with grid containers, track sizing, and template areas.</p>
+          <div class="lesson-info-bar">
+            <span>⏱️ 8 min read</span>
+            <span>•</span>
+            <span>Lesson 3 of 6</span>
+          </div>
+        </header>
+
+        <!-- Lesson Body Content -->
+        <div class="lesson-content">
+          <h2>1. Introduction to CSS Grid</h2>
+          <p>Unlike Flexbox, which is designed for one-dimensional layouts (rows <em>or</em> columns), CSS Grid is a two-dimensional layout system. It handles both columns and rows simultaneously, making it ideal for complex dashboard layouts, card grids, and structural page wrappers.</p>
+
+          <div class="callout-box">
+            <span class="callout-icon">💡</span>
+            <p><strong>Rule of Thumb:</strong> Use <strong>Flexbox</strong> when aligning items along a single axis (like navigation bars or button groups). Use <strong>Grid</strong> when you need to define rows and columns at the same time (like your SkillForge module grid).</p>
+          </div>
+
+          <h2>2. Defining a Grid Container</h2>
+          <p>To turn any HTML element into a grid container, set its display property to grid. Then, define your column and row tracks using `grid-template-columns` and `grid-template-rows`.</p>
+
+          <div class="code-block-wrapper">
+            <div class="code-header">
+              <span>css/styles.css</span>
+              <button class="copy-btn" aria-label="Copy code">Copy</button>
+            </div>
+            <pre><code>.modules-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+  gap: 1.5rem;
+}</code></pre>
+          </div>
+
+          <p>The `repeat(auto-fill, minmax(290px, 1fr))` snippet is a responsive powerhouse. It automatically creates as many 290px-wide columns as will fit in the container, stretching them equally to fill any leftover space without needing a single media query!</p>
+
+          <h2>3. Managing Grid Items</h2>
+          <p>By default, child items automatically flow into available grid cells sequentially. However, you can explicitly span items across multiple rows or columns using `grid-column` and `grid-row` properties.</p>
+        </div>
+
+        <!-- Lesson Bottom Navigation Footer -->
+        <footer class="lesson-footer-nav">
+          <a href="#" class="btn-secondary">← Previous: Flexbox Alignments</a>
+          <button id="mark-complete-btn" class="btn-primary" onclick="toggleComplete()">Mark as Completed ✓</button>
+          <a href="quiz.html" class="btn-primary-outline">Next: Take Quiz →</a>
+        </footer>
+      </article>
+
+      <!-- Right-Side Table of Contents (Sticky) -->
+      <aside class="toc-sidebar" aria-label="Table of Contents">
+        <h3>On this page</h3>
+        <nav>
+          <ul>
+            <li><a href="#introduction-to-css-grid" class="toc-link active">1. Intro to CSS Grid</a></li>
+            <li><a href="#defining-a-grid-container" class="toc-link">2. Defining a Grid Container</a></li>
+            <li><a href="#managing-grid-items" class="toc-link">3. Managing Grid Items</a></li>
+          </ul>
+        </nav>
+
+        <div class="toc-progress-card">
+          <h4>Module Progress</h4>
+          <div class="progress-track small" style="margin: 0.5rem 0;">
+            <div class="progress-fill" style="width: 50%;"></div>
+          </div>
+          <p class="streak-sub">3 of 6 lessons finished</p>
+        </div>
+      </aside>
+    </main>
+  </div>
+  <script src="../JS/data.js"></script>
+  <script src="../JS/storage.js"></script>
+  <script src="../JS/app.js"></script>
+</body>
+</html>
