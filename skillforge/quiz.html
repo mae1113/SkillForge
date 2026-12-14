@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SkillForge — Quiz Hub</title>
+  <link rel="stylesheet" href="../CSS/styles.css" /> <!-- remember to fix the path -->
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Left Navigation Sidebar -->
+    <aside class="sidebar">
+      <div class="brand">
+        <span class="brand-logo" aria-hidden="true">SF</span>
+        <span class="brand-name">SkillForge</span>
+      </div>
+
+      <nav class="sidebar-nav" aria-label="Primary Navigation">
+        <a href="index.html" class="nav-item">
+          <span class="nav-icon">📊</span>
+          <span>Dashboard</span>
+        </a>
+        <a href="lesson.html" class="nav-item">
+          <span class="nav-icon">📖</span>
+          <span>Lessons</span>
+        </a>
+        <a href="quiz.html" class="nav-item active">
+          <span class="nav-icon">✍️</span>
+          <span>Quiz Hub</span>
+        </a>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div class="streak-badge">
+          <span class="streak-icon">🔥</span>
+          <div>
+            <p class="streak-title">5-Day Streak</p>
+            <p class="streak-sub">Keep learning daily!</p>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Quiz Hub Content -->
+    <main class="main-content quiz-layout">
+      <header class="page-header">
+        <div>
+          <h1>Interactive Quiz Hub</h1>
+          <p class="subtitle">Test your understanding with quick module checks and instant feedback.</p>
+        </div>
+        <div class="quiz-module-selector">
+          <label for="module-select" class="sr-only">Choose Module</label>
+          <select id="module-select" class="quiz-select" aria-label="Select quiz module">
+            <option value="html">Module 1: HTML Foundations</option>
+            <option value="css" selected>Module 2: CSS Layouts & Styling</option>
+            <option value="js">Module 3: Interactive JavaScript</option>
+          </select>
+        </div>
+      </header>
+
+      <!-- Quiz Progress & Score Summary -->
+      <section class="quiz-meta-card" aria-label="Quiz Status">
+        <div class="quiz-meta-top">
+          <div>
+            <span class="badge badge-progress" id="quiz-module-badge">Module 2: CSS Layouts</span>
+            <h2 id="quiz-title">CSS Grid & Flexbox Check</h2>
+          </div>
+          <div class="quiz-score-pill">
+            <span>Score:</span>
+            <strong id="quiz-score-display">0 / 3</strong>
+          </div>
+        </div>
+
+        <div class="quiz-step-row">
+          <span id="question-counter">Question 1 of 3</span>
+          <span id="question-percent">33%</span>
+        </div>
+        <div class="progress-track small">
+          <div class="progress-fill" id="quiz-progress-bar" style="width: 33%;"></div>
+        </div>
+      </section>
+
+      <!-- Active Question Card -->
+      <section class="question-card" aria-labelledby="question-prompt">
+        <p class="question-tag">Multiple Choice</p>
+        <h3 id="question-prompt">Which CSS layout system is best suited for aligning items along a single row or column?</h3>
+
+        <form id="quiz-form" class="options-list">
+          <label class="option-item">
+            <input type="radio" name="quizOption" value="a" />
+            <span class="option-key">A</span>
+            <span class="option-text">CSS Grid</span>
+          </label>
+
+          <label class="option-item">
+            <input type="radio" name="quizOption" value="b" />
+            <span class="option-key">B</span>
+            <span class="option-text">Flexbox</span>
+          </label>
+
+          <label class="option-item">
+            <input type="radio" name="quizOption" value="c" />
+            <span class="option-key">C</span>
+            <span class="option-text">Float only</span>
+          </label>
+
+          <label class="option-item">
+            <input type="radio" name="quizOption" value="d" />
+            <span class="option-key">D</span>
+            <span class="option-text">Position: fixed</span>
+          </label>
+        </form>
+
+        <!-- Instant Feedback Banner (Hidden until answered) -->
+        <div id="quiz-feedback" class="feedback-banner" role="status" aria-live="polite" hidden>
+          <p class="feedback-title" id="feedback-title">Correct!</p>
+          <p class="feedback-explanation" id="feedback-explanation">
+            Flexbox is designed for one-dimensional layouts along either a horizontal row or vertical column.
+          </p>
+        </div>
+
+        <!-- Quiz Actions Footer -->
+        <div class="quiz-actions">
+            <button type="button" id="check-answer-btn" class="btn-primary">Check Answer</button>
+            <button type="button" id="next-question-btn" class="btn-secondary" disabled>Next Question →</button>
+            <button type="button" id="restart-quiz-btn" class="btn-outline" hidden>Retry Quiz</button>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="../JS/data.js"></script>
+  <script src="../JS/storage.js"></script>
+  <script src="../JS/app.js"></script>
+</body>
+</html>
